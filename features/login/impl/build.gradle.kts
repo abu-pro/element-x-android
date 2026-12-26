@@ -78,6 +78,8 @@ dependencies {
     implementation(projects.libraries.preferences.api)
     implementation(projects.libraries.uiUtils)
     implementation(libs.androidx.browser)
+    implementation(platform(libs.google.firebase.bom))
+    implementation("com.google.firebase:firebase-auth")
     implementation(libs.androidx.webkit)
     api(projects.features.login.api)
 

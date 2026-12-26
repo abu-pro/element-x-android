@@ -12,5 +12,12 @@ object AuthenticationConfig {
     /**
      * URL with some docs that explain what's sliding sync and how to add it to your home server.
      */
+    /**
+     * Sufyan Chat apna homeserver. Subha Altare domain milte hi sirf ye aik line
+     * badlen, maslan "https://chat.example.com" — baqi app khud connect ho jayegi.
+     * Abhi placeholder matrix.org hai taake test ho sake.
+     */
+    const val SUFYAN_HOMESERVER = "https://matrix.org"
+
     const val SLIDING_SYNC_READ_MORE_URL = "https://github.com/matrix-org/sliding-sync/blob/main/docs/Landing.md"
 }

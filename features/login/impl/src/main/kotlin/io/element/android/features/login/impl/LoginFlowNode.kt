@@ -37,6 +37,7 @@ import io.element.android.features.login.impl.screens.classic.ClassicFlowNode
 import io.element.android.features.login.impl.screens.confirmaccountprovider.ConfirmAccountProviderNode
 import io.element.android.features.login.impl.screens.loginpassword.LoginPasswordNode
 import io.element.android.features.login.impl.screens.onboarding.OnBoardingNode
+import io.element.android.features.login.impl.screens.phonelogin.PhoneLoginNode
 import io.element.android.features.preferences.api.PreferencesEntryPoint
 import io.element.android.libraries.androidutils.browser.openUrlInChromeCustomTab
 import io.element.android.libraries.architecture.BackstackView
@@ -127,6 +128,9 @@ class LoginFlowNode(
         data object ChooseAccountProvider : NavTarget
 
         @Parcelize
+        data object PhoneLogin : NavTarget
+
+        @Parcelize
         data class LoginPassword(
             val initialLogin: String = "",
         ) : NavTarget
@@ -157,19 +161,13 @@ class LoginFlowNode(
             is NavTarget.OnBoarding -> {
                 val callback = object : OnBoardingNode.Callback {
                     override fun navigateToSignUpFlow() {
-                        backstack.push(
-                            NavTarget.ConfirmAccountProvider(isAccountCreation = true)
-                        )
+                        // Sufyan Chat: phone-number-only login (create account = same flow)
+                        backstack.push(NavTarget.PhoneLogin)
                     }
 
                     override fun navigateToSignInFlow(mustChooseAccountProvider: Boolean) {
-                        backstack.push(
-                            if (mustChooseAccountProvider) {
-                                NavTarget.ChooseAccountProvider
-                            } else {
-                                NavTarget.ConfirmAccountProvider(isAccountCreation = false)
-                            }
-                        )
+                        // Sufyan Chat: phone-number-only login, no QR/manual/provider options
+                        backstack.push(NavTarget.PhoneLogin)
                     }
 
                     override fun navigateToQrCode() {
@@ -254,6 +252,9 @@ class LoginFlowNode(
                     }
                 }
                 createNode<ConfirmAccountProviderNode>(buildContext, plugins = listOf(inputs, callback))
+            }
+            NavTarget.PhoneLogin -> {
+                createNode<PhoneLoginNode>(buildContext, plugins = emptyList())
             }
             is NavTarget.LoginPassword -> {
                 val inputs = LoginPasswordNode.Inputs(
